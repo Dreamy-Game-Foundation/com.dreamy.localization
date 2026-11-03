@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
-using System.Threading.Tasks;
+using System.Threading;
+using Cysharp.Threading.Tasks;
 using UnityEngine;
 
 namespace Dreamy.Localization
@@ -33,21 +34,23 @@ namespace Dreamy.Localization
 
         public static void Configure(ILocalizationService localizationService)
         {
+            if (service != null && !ReferenceEquals(service, localizationService))
+                throw new InvalidOperationException("Reset the configured localization service before replacing it.");
             service = localizationService ??
                 throw new ArgumentNullException(nameof(localizationService));
         }
 
-        public static Task InitializeAsync()
+        public static UniTask InitializeAsync(CancellationToken cancellationToken = default)
         {
-            return RequireService().InitializeAsync();
+            return RequireService().InitializeAsync(cancellationToken);
         }
 
-        public static Task<bool> SetLocaleAsync(string localeCode)
+        public static UniTask<bool> SetLocaleAsync(string localeCode, CancellationToken cancellationToken = default)
         {
-            return RequireService().SetLocaleAsync(localeCode);
+            return RequireService().SetLocaleAsync(localeCode, cancellationToken);
         }
 
-        public static async Task<string> GetStringAsync(
+        public static async UniTask<string> GetStringAsync(
             LocalizationKey key,
             string fallback = null,
             params object[] arguments)
@@ -64,7 +67,7 @@ namespace Dreamy.Localization
             }
         }
 
-        public static async Task<T> GetAssetAsync<T>(
+        public static async UniTask<T> GetAssetAsync<T>(
             LocalizationKey key,
             T fallback = null)
             where T : UnityEngine.Object
@@ -80,6 +83,14 @@ namespace Dreamy.Localization
                 return fallback;
             }
         }
+
+        public static void Reset(ILocalizationService expected)
+        {
+            if (ReferenceEquals(service, expected)) service = null;
+        }
+
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        private static void ResetStatics() { service = null; }
 
         private static ILocalizationService RequireService()
         {

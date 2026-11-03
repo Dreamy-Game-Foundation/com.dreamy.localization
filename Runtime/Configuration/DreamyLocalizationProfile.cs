@@ -10,6 +10,9 @@ namespace Dreamy.Localization
     public sealed class DreamyLocalizationProfile : ScriptableObject
     {
         [SerializeField] private int schemaVersion = 1;
+        [SerializeField, Tooltip("Build Unity's default SmartFormatter in memory instead of using serialized extensions. Enable only when the project uses the standard formatter configuration.")]
+        private bool useDefaultSmartFormatterAtRuntime;
+        public bool UseDefaultSmartFormatterAtRuntime => useDefaultSmartFormatterAtRuntime;
         [SerializeField] private string defaultLocaleCode = "en";
         [SerializeField] private string fallbackLocaleCode = "en";
         [SerializeField] private string preferenceKey = "dreamy.localization.locale";

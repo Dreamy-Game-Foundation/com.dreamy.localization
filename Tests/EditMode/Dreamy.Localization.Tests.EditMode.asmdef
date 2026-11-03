@@ -3,7 +3,11 @@
   "rootNamespace": "Dreamy.Localization.Tests",
   "references": [
     "Dreamy.Localization.Runtime",
-    "Dreamy.Localization.Editor"
+    "Dreamy.Localization.Editor",
+    "Dreamy.Localization.Runtime.UI",
+    "Unity.TextMeshPro",
+    "UnityEngine.UI",
+    "Unity.Localization"
   ],
   "includePlatforms": [
     "Editor"

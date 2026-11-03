@@ -3,7 +3,8 @@
   "rootNamespace": "Dreamy.Localization",
   "references": [
     "Unity.Localization",
-    "Unity.ResourceManager"
+    "Unity.ResourceManager",
+    "UniTask"
   ],
   "includePlatforms": [],
   "excludePlatforms": [],

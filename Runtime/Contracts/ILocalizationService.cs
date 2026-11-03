@@ -1,11 +1,12 @@
 using System;
 using System.Collections.Generic;
-using System.Threading.Tasks;
+using System.Threading;
+using Cysharp.Threading.Tasks;
 using UnityEngine;
 
 namespace Dreamy.Localization
 {
-    public interface ILocalizationService
+    public interface ILocalizationService : IDisposable
     {
         bool IsInitialized { get; }
 
@@ -15,12 +16,12 @@ namespace Dreamy.Localization
 
         event Action<string> LocaleChanged;
 
-        Task InitializeAsync();
+        UniTask InitializeAsync(CancellationToken cancellationToken = default);
 
-        Task<bool> SetLocaleAsync(string localeCode);
+        UniTask<bool> SetLocaleAsync(string localeCode, CancellationToken cancellationToken = default);
 
-        Task<string> GetStringAsync(LocalizationKey key, params object[] arguments);
+        UniTask<string> GetStringAsync(LocalizationKey key, params object[] arguments);
 
-        Task<T> GetAssetAsync<T>(LocalizationKey key) where T : UnityEngine.Object;
+        UniTask<T> GetAssetAsync<T>(LocalizationKey key, CancellationToken cancellationToken = default) where T : UnityEngine.Object;
     }
 }

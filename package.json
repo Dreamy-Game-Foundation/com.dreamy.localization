@@ -1,28 +1,45 @@
 {
   "name": "com.dreamy.localization",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "displayName": "Dreamy Localization",
-  "description": "CSV-first localization tooling and runtime bindings for DreamyBase projects.",
+  "description": "JSON-per-locale authoring and Unity Localization runtime bindings for Dreamy projects.",
   "unity": "6000.0",
   "dependencies": {
     "com.unity.localization": "1.5.5",
     "com.unity.textmeshpro": "5.0.0",
     "com.unity.ugui": "2.0.0",
-    "com.unity.modules.audio": "1.0.0"
+    "com.unity.modules.audio": "1.0.0",
+    "com.cysharp.unitask": "2.5.10",
+    "com.unity.nuget.newtonsoft-json": "3.2.2"
   },
   "keywords": [
     "localization",
-    "csv",
-    "dreamy"
+    "translation",
+    "json",
+    "textmeshpro",
+    "dreamy",
+    "csv"
   ],
   "author": {
-    "name": "Dreamy"
+    "name": "Dreamy Game Studio"
   },
   "samples": [
     {
-      "displayName": "Basic Localization",
-      "description": "Basic locale selection and text binding examples.",
-      "path": "Samples~/Basic Localization"
+      "displayName": "Production Starter",
+      "description": "Editable locale JSON, full-source fonts with TMP fallbacks, profiles and reusable runtime prefabs. Import tables before first use.",
+      "path": "Samples~/Production Starter"
+    },
+    {
+      "displayName": "Settings Integration",
+      "description": "Optional language gateway for Dreamy Settings. Import only when the Settings package is installed.",
+      "path": "Samples~/Settings Integration"
+    },
+    {
+      "displayName": "Country Flags",
+      "description": "271 MIT-licensed rounded 256px flag Sprites, source receipts and editable locale mapping. Asset-only; optional Settings icon setup documented.",
+      "path": "Samples~/Country Flags"
     }
-  ]
+  ],
+  "type": "library",
+  "license": "UNLICENSED"
 }

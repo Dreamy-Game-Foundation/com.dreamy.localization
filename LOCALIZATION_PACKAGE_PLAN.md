@@ -1,3 +1,5 @@
+> Historical plan from the CSV-first 0.1.0 scaffold. It is retained as design history, not the 0.2.0 feature/support contract. Current implementation is JSON-per-locale; see README.md, CHANGELOG.md and Documentation~/customization-and-upgrades.md. Unchecked items below are not implemented claims.
+
 # Dreamy Localization Package - Implementation Plan
 
 ## 1. Document Status
@@ -1112,8 +1114,4 @@ The package is complete when:
 6. Make CLI call the same services as the editor window.
 7. Complete performance and pilot gates before stable release.
 
-Implementation handoff:
-
-```text
-omg-cook LOCALIZATION_PACKAGE_PLAN.md
-```
+Implementation tracking: use the phase checklists in the project documentation.

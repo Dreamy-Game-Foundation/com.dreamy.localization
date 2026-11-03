@@ -4,7 +4,8 @@
   "references": [
     "Dreamy.Localization.Runtime",
     "Unity.Localization",
-    "Unity.Localization.Editor"
+    "Unity.Localization.Editor",
+    "Unity.Newtonsoft.Json"
   ],
   "includePlatforms": [
     "Editor"

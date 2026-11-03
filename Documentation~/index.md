@@ -1,31 +1,11 @@
-# Dreamy Localization
+# Dreamy Localization 0.2.0
 
-Dreamy Localization is a CSV-first workflow built on Unity Localization.
+Start with the [package README](../README.md) for installation and production starter setup.
 
-## Initial workflow
+- [JSON authoring/import](json-workflow.md)
+- [Runtime API and migration](runtime-api.md)
+- [Component setup and runtime setters](component-bindings.md)
+- [Customization and long-term updates](customization-and-upgrades.md)
+- [Legacy CSV tooling schema](csv-schema.md)
 
-1. Install the package in a Unity 6 project.
-2. Create a `DreamyLocalizationProfile`.
-3. Configure Unity Localization locales and tables.
-4. Add a `LocalizationBootstrap` to the startup scene.
-5. Add `LocalizedTmpText`, `LocalizedUguiText`, or an asset binding to UI.
-6. Parse and validate localization CSV before importing it into Unity tables.
-
-The editor setup/import window and CLI are scheduled after the runtime and CSV
-foundation is verified.
-
-## Runtime lookup
-
-```csharp
-var key = new LocalizationKey("UI", "home.title");
-var title = await DreamyLocalization.GetStringAsync(key, "Home");
-```
-
-## Locale selection
-
-```csharp
-var changed = await DreamyLocalization.SetLocaleAsync("vi");
-```
-
-Locale codes are matched case-insensitively. The profile can also map device
-culture aliases to supported locale codes.
+Runtime/Editor code is package-owned. Imported sample JSON/fonts/profiles/prefabs and optional Settings integration are game-owned and can be customized for production. See each sample README for setup and dependency requirements.

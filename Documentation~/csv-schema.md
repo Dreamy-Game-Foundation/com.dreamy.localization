@@ -1,6 +1,6 @@
 # CSV Schema Version 1
 
-Dreamy Localization uses UTF-8 CSV. Records follow standard CSV quoting:
+Legacy CSV tooling uses UTF-8 CSV. Per-locale JSON is the primary string authoring workflow in 0.2.0. Records follow standard CSV quoting:
 
 - Fields containing commas, quotes, carriage returns, or newlines are quoted.
 - Quotes inside quoted fields are doubled.
@@ -49,4 +49,4 @@ a value for each locale column.
 
 Asset rows use the same document model and add `asset_type` and `preload`.
 Locale values contain project-relative asset paths or GUID references. Asset
-resolution and Asset Table import are implemented in the import phase.
+resolution and Asset Table import remain planned; the current CSV tooling does not apply Asset Tables.
