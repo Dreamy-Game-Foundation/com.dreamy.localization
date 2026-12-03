@@ -1,5 +1,22 @@
 # Dreamy Localization
 
+<!-- DREAMY-QUICKSTART:START -->
+## Dùng nhanh
+
+Bản đồ API đọc từ source; xem signature tại file được dẫn trước khi gọi. Các thao tác dưới đây không thay thế hướng dẫn tích hợp hoặc bằng chứng runtime.
+
+- [`LocalizationService.InitializeAsync`](Runtime/Services/LocalizationService.cs)
+- [`LocalizationService.SetLocaleAsync`](Runtime/Services/LocalizationService.cs)
+- [`LocalizationService.GetStringAsync`](Runtime/Services/LocalizationService.cs)
+- [`LocalizationService.GetAssetAsync`](Runtime/Services/LocalizationService.cs)
+
+**Asmdef:** `Dreamy.Localization.Editor`, `Dreamy.Localization.Runtime`, `Dreamy.Localization.Runtime.UI`.
+
+**Dependency:** `com.unity.localization` ≥ 1.5.5, `com.unity.textmeshpro` ≥ 5.0.0, `com.unity.ugui` ≥ 2.0.0, `com.unity.modules.audio` ≥ 1.0.0, `com.cysharp.unitask` ≥ 2.5.10, `com.unity.nuget.newtonsoft-json` ≥ 3.2.2.
+
+Cài dependency trước khi import sample. Khởi tạo tại composition root, truyền dependency xuống consumer; owner giải phóng subscription/tác vụ/handle khi kết thúc. Đọc README đầy đủ để chọn integration/sample đúng owner.
+<!-- DREAMY-QUICKSTART:END -->
+
 Package thuộc **Dreamy Game Studio**. JSON theo từng ngôn ngữ → Editor validate/import → Unity Localization Tables → service và component binding. Runtime sử dụng Unity Localization; không nạp thêm một database JSON song song.
 
 Phiên bản mã nguồn: **0.2.0**. Chưa tạo tag hoặc publish release. Đây là bước minor trước 1.0 vì API async chuyển từ Task sang UniTask và service có lifecycle IDisposable. Xem [CHANGELOG](CHANGELOG.md) và [migration](Documentation~/runtime-api.md).
